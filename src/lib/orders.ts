@@ -123,7 +123,7 @@ async function initializeOrdersSheet(sheets: sheets_v4.Sheets, spreadsheetId: st
   const values = [
     ["Nepal Guitar House Orders"],
     ["Live order register. Update Status as each order moves from New to Confirmed, Fulfilled or Cancelled."],
-    ["Total orders", "=COUNTA(A7:A)", "", "Revenue", "=SUM(L7:L)", "", "New orders", '=COUNTIF(N7:N,"New")', "", "Last order", '=IFERROR(MAX(B7:B),"—")'],
+    ["Total orders", "=COUNTA(A7:A)", "", "Revenue", "=SUM(L7:L)", "", "New orders", '=COUNTIF(N7:N,"New")', "", "Last order", '=IF(COUNTA(B7:B)=0,"—",MAX(B7:B))'],
     [],
     [],
     ["Order ID", "Ordered at", "Customer", "Email", "Phone", "Delivery address", "City", "Items", "Quantity", "Subtotal (NPR)", "Delivery (NPR)", "Total (NPR)", "Payment", "Status", "Email status", "Customer note"],
@@ -143,10 +143,17 @@ async function initializeOrdersSheet(sheets: sheets_v4.Sheets, spreadsheetId: st
     { repeatCell: { range: { sheetId, startRowIndex: 0, endRowIndex: 1, startColumnIndex: 0, endColumnIndex: COLUMN_COUNT }, cell: { userEnteredFormat: { backgroundColor: rgb("#171717"), textFormat: { foregroundColor: rgb("#FFFFFF"), bold: true, fontFamily: "Arial", fontSize: 16 }, horizontalAlignment: "LEFT", verticalAlignment: "MIDDLE" } }, fields: "userEnteredFormat" } },
     { repeatCell: { range: { sheetId, startRowIndex: 1, endRowIndex: 2, startColumnIndex: 0, endColumnIndex: COLUMN_COUNT }, cell: { userEnteredFormat: { backgroundColor: rgb("#171717"), textFormat: { foregroundColor: rgb("#D8D8D8"), italic: true, fontFamily: "Arial", fontSize: 10 }, horizontalAlignment: "LEFT", verticalAlignment: "MIDDLE" } }, fields: "userEnteredFormat" } },
     { repeatCell: { range: { sheetId, startRowIndex: 2, endRowIndex: 3, startColumnIndex: 0, endColumnIndex: 12 }, cell: { userEnteredFormat: { backgroundColor: rgb("#F4E7D2"), textFormat: { foregroundColor: rgb("#252525"), fontFamily: "Arial", fontSize: 10, bold: true }, verticalAlignment: "MIDDLE", borders: { bottom: { style: "SOLID", color: rgb("#D4A24C") } } } }, fields: "userEnteredFormat" } },
+    { repeatCell: { range: { sheetId, startRowIndex: 2, endRowIndex: 3, startColumnIndex: 1, endColumnIndex: 2 }, cell: { userEnteredFormat: { numberFormat: { type: "NUMBER", pattern: "#,##0" }, horizontalAlignment: "RIGHT" } }, fields: "userEnteredFormat.numberFormat,userEnteredFormat.horizontalAlignment" } },
+    { repeatCell: { range: { sheetId, startRowIndex: 2, endRowIndex: 3, startColumnIndex: 4, endColumnIndex: 5 }, cell: { userEnteredFormat: { numberFormat: { type: "NUMBER", pattern: '"NPR" #,##0' }, horizontalAlignment: "RIGHT" } }, fields: "userEnteredFormat.numberFormat,userEnteredFormat.horizontalAlignment" } },
+    { repeatCell: { range: { sheetId, startRowIndex: 2, endRowIndex: 3, startColumnIndex: 7, endColumnIndex: 8 }, cell: { userEnteredFormat: { numberFormat: { type: "NUMBER", pattern: "#,##0" }, horizontalAlignment: "RIGHT" } }, fields: "userEnteredFormat.numberFormat,userEnteredFormat.horizontalAlignment" } },
+    { repeatCell: { range: { sheetId, startRowIndex: 2, endRowIndex: 3, startColumnIndex: 10, endColumnIndex: 11 }, cell: { userEnteredFormat: { numberFormat: { type: "DATE_TIME", pattern: "yyyy-mm-dd hh:mm" }, horizontalAlignment: "RIGHT" } }, fields: "userEnteredFormat.numberFormat,userEnteredFormat.horizontalAlignment" } },
     { repeatCell: { range: { sheetId, startRowIndex: 5, endRowIndex: 6, startColumnIndex: 0, endColumnIndex: COLUMN_COUNT }, cell: { userEnteredFormat: { backgroundColor: rgb("#7E1111"), textFormat: { foregroundColor: rgb("#FFFFFF"), bold: true, fontFamily: "Arial", fontSize: 10 }, horizontalAlignment: "CENTER", verticalAlignment: "MIDDLE", wrapStrategy: "WRAP", borders: { bottom: { style: "SOLID_MEDIUM", color: rgb("#D4A24C") } } } }, fields: "userEnteredFormat" } },
-    { repeatCell: { range: { sheetId, startRowIndex: 6, startColumnIndex: 0, endColumnIndex: COLUMN_COUNT }, cell: { userEnteredFormat: { textFormat: { fontFamily: "Arial", fontSize: 10 }, verticalAlignment: "MIDDLE", wrapStrategy: "CLIP" } }, fields: "userEnteredFormat" } },
+    { repeatCell: { range: { sheetId, startRowIndex: 6, startColumnIndex: 0, endColumnIndex: COLUMN_COUNT }, cell: { userEnteredFormat: { textFormat: { foregroundColor: rgb("#252525"), fontFamily: "Arial", fontSize: 10 }, verticalAlignment: "MIDDLE", wrapStrategy: "CLIP" } }, fields: "userEnteredFormat" } },
     { repeatCell: { range: { sheetId, startRowIndex: 6, startColumnIndex: 1, endColumnIndex: 2 }, cell: { userEnteredFormat: { numberFormat: { type: "DATE_TIME", pattern: "yyyy-mm-dd hh:mm" } } }, fields: "userEnteredFormat.numberFormat" } },
     { repeatCell: { range: { sheetId, startRowIndex: 6, startColumnIndex: 9, endColumnIndex: 12 }, cell: { userEnteredFormat: { numberFormat: { type: "NUMBER", pattern: '"NPR" #,##0' }, horizontalAlignment: "RIGHT" } }, fields: "userEnteredFormat.numberFormat,userEnteredFormat.horizontalAlignment" } },
+    { repeatCell: { range: { sheetId, startRowIndex: 6, startColumnIndex: 5, endColumnIndex: 6 }, cell: { userEnteredFormat: { wrapStrategy: "WRAP" } }, fields: "userEnteredFormat.wrapStrategy" } },
+    { repeatCell: { range: { sheetId, startRowIndex: 6, startColumnIndex: 7, endColumnIndex: 8 }, cell: { userEnteredFormat: { wrapStrategy: "WRAP" } }, fields: "userEnteredFormat.wrapStrategy" } },
+    { repeatCell: { range: { sheetId, startRowIndex: 6, startColumnIndex: 15, endColumnIndex: 16 }, cell: { userEnteredFormat: { wrapStrategy: "WRAP" } }, fields: "userEnteredFormat.wrapStrategy" } },
     { addBanding: { bandedRange: { range: { sheetId, startRowIndex: 5, endRowIndex: 1000, startColumnIndex: 0, endColumnIndex: COLUMN_COUNT }, rowProperties: { headerColor: rgb("#7E1111"), firstBandColor: rgb("#FFFFFF"), secondBandColor: rgb("#F8F5F0") } } } },
     { setBasicFilter: { filter: { range: { sheetId, startRowIndex: 5, endRowIndex: 1000, startColumnIndex: 0, endColumnIndex: COLUMN_COUNT } } } },
     { setDataValidation: { range: { sheetId, startRowIndex: 6, endRowIndex: 1000, startColumnIndex: 13, endColumnIndex: 14 }, rule: { condition: { type: "ONE_OF_LIST", values: [{ userEnteredValue: "New" }, { userEnteredValue: "Confirmed" }, { userEnteredValue: "Fulfilled" }, { userEnteredValue: "Cancelled" }] }, strict: true, showCustomUi: true } } },
@@ -195,6 +202,7 @@ async function initializeOrdersSheet(sheets: sheets_v4.Sheets, spreadsheetId: st
     { updateDimensionProperties: { range: { sheetId, dimension: "ROWS", startIndex: 1, endIndex: 2 }, properties: { pixelSize: 30 }, fields: "pixelSize" } },
     { updateDimensionProperties: { range: { sheetId, dimension: "ROWS", startIndex: 2, endIndex: 3 }, properties: { pixelSize: 34 }, fields: "pixelSize" } },
     { updateDimensionProperties: { range: { sheetId, dimension: "ROWS", startIndex: 5, endIndex: 6 }, properties: { pixelSize: 36 }, fields: "pixelSize" } },
+    { updateDimensionProperties: { range: { sheetId, dimension: "ROWS", startIndex: 6, endIndex: 1000 }, properties: { pixelSize: 38 }, fields: "pixelSize" } },
   );
 
   await sheets.spreadsheets.batchUpdate({ spreadsheetId, requestBody: { requests } });
@@ -242,7 +250,7 @@ export async function saveOrder(order: Order) {
     spreadsheetId,
     range: `${ORDERS_SHEET}!A:P`,
     valueInputOption: "USER_ENTERED",
-    insertDataOption: "INSERT_ROWS",
+    insertDataOption: "OVERWRITE",
     requestBody: { values: [[
       order.id,
       sheetDate(order.orderedAt),
