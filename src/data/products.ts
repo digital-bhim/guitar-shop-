@@ -11,7 +11,7 @@ const imgs = {
   electric: "https://images.unsplash.com/photo-1564186763535-ebb21ef5277f?auto=format&fit=crop&w=1200&q=85",
   electric2: "https://images.unsplash.com/photo-1550291652-6ea9114a47b1?auto=format&fit=crop&w=1200&q=85",
   bass: "https://images.unsplash.com/photo-1445985543470-41fba5c3144a?auto=format&fit=crop&w=1200&q=85",
-  ukulele: "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=1200&q=85",
+  ukulele: "/products/mahalo-ukulele.png",
   accessories: "https://images.unsplash.com/photo-1488376739361-ed24c9beb6d0?auto=format&fit=crop&w=1200&q=85",
 };
 
