@@ -1,0 +1,1 @@
+"use client"; export default function Error({reset}:{error:Error&{digest?:string};reset:()=>void}){return <section className="section"><div className="container empty"><span className="eyebrow">Something went off key</span><h2>We couldn’t load this view.</h2><button className="btn" onClick={reset}>Try again</button></div></section>}
