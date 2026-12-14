@@ -1,3 +1,11 @@
-import type { Metadata } from "next"; import Link from "next/link"; import { CheckCircle2 } from "lucide-react"; import { whatsappUrl } from "@/lib/config";
-export const metadata:Metadata={title:"Thank You",description:"Your local demo inquiry was accepted."};
-export default function ThankYou(){return <section className="section"><div className="container empty" style={{maxWidth:800}}><CheckCircle2 size={70} color="#d4a24c"/><span className="eyebrow">Local demo success</span><h1 style={{fontSize:"clamp(2.5rem,6vw,4.5rem)"}}>Thank You for Your Interest!</h1><p>Your demo inquiry has been received locally. In a real store, the team would contact you to help you find the right guitar. No message was transmitted.</p><div className="hero-actions" style={{justifyContent:"center"}}><Link className="btn" href="/shop">Continue shopping</Link><Link className="btn btn-outline" href="/">Return home</Link><a className="btn btn-outline" href={whatsappUrl("Hello! I just completed the demo inquiry and would like to talk about a guitar.")} target="_blank" rel="noreferrer">Open WhatsApp</a></div></div></section>}
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CheckCircle2, MailCheck } from "lucide-react";
+import { whatsappUrl } from "@/lib/config";
+
+export const metadata: Metadata = { title: "Order Confirmed", description: "Your Nepal Guitar House order is confirmed." };
+
+export default async function ThankYou({ searchParams }: { searchParams: Promise<{ order?: string; email?: string }> }) {
+  const { order, email } = await searchParams;
+  return <section className="section"><div className="container order-success"><CheckCircle2 size={70} color="#d4a24c"/><span className="eyebrow">Order confirmed</span><h1>Thank you for your order.</h1>{order && <div className="order-reference"><span>Order reference</span><strong>{order}</strong></div>}<div className="confirmation-message"><MailCheck size={24}/><p>We sent an order confirmation{email ? <> to <strong>{email}</strong></> : " to your email"}. Our team will contact you to confirm availability and delivery details.</p></div><div className="hero-actions"><Link className="btn" href="/shop">Continue shopping</Link><Link className="btn btn-outline" href="/">Return home</Link><a className="btn btn-outline" href={whatsappUrl(`Hello! I placed order ${order || "on the website"} and would like an update.`)} target="_blank" rel="noreferrer">Ask on WhatsApp</a></div></div></section>;
+}

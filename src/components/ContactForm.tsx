@@ -1,4 +1,35 @@
 "use client";
-import { FormEvent, useState } from "react"; import { useRouter } from "next/navigation";
-export function ContactForm(){const [errors,setErrors]=useState<Record<string,string>>({});const router=useRouter();function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();const data=new FormData(e.currentTarget);const next:Record<string,string>={};for(const k of ["name","email","subject","message"]){if(!String(data.get(k)||"").trim())next[k]="This field is required."}const email=String(data.get("email")||"");if(email&&!/^\S+@\S+\.\S+$/.test(email))next.email="Enter a valid email address.";setErrors(next);if(!Object.keys(next).length)router.push("/thank-you")}
-return <form className="contact-card" onSubmit={submit} noValidate><span className="eyebrow">Demo inquiry form</span><h2 style={{fontSize:"2rem",margin:"8px 0 25px"}}>Send a message</h2><div className="field"><label htmlFor="name">NAME *</label><input id="name" name="name" aria-describedby="name-error"/>{errors.name&&<small id="name-error" style={{color:"#ff8585"}}>{errors.name}</small>}</div><div className="field"><label htmlFor="email">EMAIL *</label><input id="email" name="email" type="email" aria-describedby="email-error"/>{errors.email&&<small id="email-error" style={{color:"#ff8585"}}>{errors.email}</small>}</div><div className="field"><label htmlFor="phone">PHONE</label><input id="phone" name="phone" type="tel"/></div><div className="field"><label htmlFor="subject">SUBJECT *</label><input id="subject" name="subject"/>{errors.subject&&<small style={{color:"#ff8585"}}>{errors.subject}</small>}</div><div className="field"><label htmlFor="message">MESSAGE *</label><textarea id="message" name="message" rows={5}/>{errors.message&&<small style={{color:"#ff8585"}}>{errors.message}</small>}</div><button className="btn" type="submit">Send demo inquiry</button><p style={{fontSize:12,color:"#777"}}>This form uses a local success state. No message is sent to a real business.</p></form>}
+
+import { FormEvent, useState } from "react";
+import { CheckCircle2, LoaderCircle } from "lucide-react";
+
+export function ContactForm() {
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const [sent, setSent] = useState(false);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSubmitting(true);
+    setError("");
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(form.entries())),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Your message could not be sent.");
+      formElement.reset();
+      setSent(true);
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : "Your message could not be sent.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return <form className="contact-card" onSubmit={submit}><span className="eyebrow">Send an inquiry</span><h2 style={{fontSize:"2rem",margin:"8px 0 25px"}}>Send a message</h2>{sent && <div className="success" role="status"><CheckCircle2 size={18}/> Your message was sent. A confirmation is on its way to your email.</div>}{error && <div className="checkout-error" role="alert">{error}</div>}<div className="field"><label htmlFor="name">NAME *</label><input id="name" name="name" autoComplete="name" maxLength={100} required/></div><div className="field"><label htmlFor="email">EMAIL *</label><input id="email" name="email" type="email" autoComplete="email" maxLength={180} required/></div><div className="field"><label htmlFor="phone">PHONE</label><input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={40}/></div><div className="field"><label htmlFor="subject">SUBJECT *</label><input id="subject" name="subject" maxLength={160} required/></div><div className="field"><label htmlFor="message">MESSAGE *</label><textarea id="message" name="message" rows={5} maxLength={3000} required/></div><button className="btn" type="submit" disabled={submitting}>{submitting ? <><LoaderCircle className="spin" size={18}/> Sending…</> : "Send message"}</button></form>;
+}

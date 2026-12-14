@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nepal Guitar House
 
-## Getting Started
+A Next.js storefront for browsing instruments, managing a cart and placing cash-on-delivery orders.
 
-First, run the development server:
+## Features
+
+- Product catalog, search, filters and cart
+- Checkout with customer and delivery details
+- Server-side price validation
+- Google Sheets order register with dashboard formatting
+- Store and customer order-confirmation emails
+- Working contact form with email acknowledgements
+
+## Local setup
+
+Install dependencies and copy the environment template:
 
 ```bash
+npm install
+copy .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set these values in `.env.local` and in the hosting provider's environment settings:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `GOOGLE_SERVICE_ACCOUNT_EMAIL`
+- `GOOGLE_PRIVATE_KEY`
+- `GOOGLE_SHEET_ID`
+- `GMAIL_USER`
+- `GMAIL_APP_PASSWORD`
+- `STORE_EMAIL`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Share the target Google Sheet with `GOOGLE_SERVICE_ACCOUNT_EMAIL` as an Editor. The first successful order creates and formats an `Orders` tab without changing unrelated tabs.
 
-## Learn More
+## Validation
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Credentials belong only in `.env.local` or the deployment environment. Never commit them to Git.

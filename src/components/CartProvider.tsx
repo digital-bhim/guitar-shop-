@@ -19,9 +19,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     items,
     count: items.reduce((n, i) => n + i.quantity, 0),
     subtotal: items.reduce((n, i) => n + i.product.price * i.quantity, 0),
-    add: (product: Product, quantity = 1) => setItems(old => old.some(i => i.product.slug === product.slug) ? old.map(i => i.product.slug === product.slug ? {...i, quantity: i.quantity + quantity} : i) : [...old, {product, quantity}]),
+    add: (product: Product, quantity = 1) => setItems(old => old.some(i => i.product.slug === product.slug) ? old.map(i => i.product.slug === product.slug ? {...i, quantity: Math.min(10, i.quantity + quantity)} : i) : [...old, {product, quantity: Math.min(10, quantity)}]),
     remove: (slug: string) => setItems(old => old.filter(i => i.product.slug !== slug)),
-    update: (slug: string, quantity: number) => setItems(old => quantity < 1 ? old.filter(i => i.product.slug !== slug) : old.map(i => i.product.slug === slug ? {...i, quantity: Math.min(99, quantity)} : i)),
+    update: (slug: string, quantity: number) => setItems(old => quantity < 1 ? old.filter(i => i.product.slug !== slug) : old.map(i => i.product.slug === slug ? {...i, quantity: Math.min(10, quantity)} : i)),
     clear: () => setItems([]),
   }), [items]);
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
